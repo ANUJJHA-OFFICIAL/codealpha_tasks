@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10121b">
+  <meta name="description" content="A responsive music player built with HTML, CSS and JavaScript.">
+  <title>Pulse — Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pulse home"><span class="brand-mark">♫</span> pulse<span class="brand-dot">.</span></a>
+      <div class="top-note">YOUR MUSIC, YOUR MOMENT</div>
+      <button class="add-button" id="addMusicBtn" type="button">＋ Add music</button>
+      <input id="fileInput" type="file" accept="audio/*" multiple hidden>
+    </header>
+
+    <section class="layout">
+      <section class="player-panel">
+        <div class="eyebrow">NOW PLAYING</div>
+        <div class="artwork-wrap">
+          <div class="artwork" id="artwork" aria-label="Album artwork">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-center">♫</div>
+            <span class="art-label">PULSE<br><small>YOUR SOUNDTRACK</small></span>
+          </div>
+        </div>
+        <div class="track-info">
+          <h1 id="songTitle">No song selected</h1>
+          <p id="songArtist">Add audio files to start listening</p>
+        </div>
+        <div class="timeline">
+          <input id="progress" class="range progress" type="range" min="0" max="100" value="0" aria-label="Song progress">
+          <div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+        </div>
+        <div class="controls">
+          <button class="icon-button" id="shuffleBtn" title="Shuffle" aria-label="Shuffle">⤨</button>
+          <button class="icon-button skip" id="prevBtn" title="Previous" aria-label="Previous song">|◀</button>
+          <button class="play-button" id="playBtn" title="Play" aria-label="Play">▶</button>
+          <button class="icon-button skip" id="nextBtn" title="Next" aria-label="Next song">▶|</button>
+          <button class="icon-button" id="repeatBtn" title="Repeat" aria-label="Repeat">↻</button>
+        </div>
+        <div class="volume-row">
+          <span aria-hidden="true">◖</span>
+          <input id="volume" class="range volume" type="range" min="0" max="1" step="0.01" value="0.75" aria-label="Volume">
+          <span aria-hidden="true">🔊</span>
+          <span id="volumeValue">75%</span>
+        </div>
+        <audio id="audio" preload="metadata"></audio>
+      </section>
+
+      <aside class="playlist-panel">
+        <div class="playlist-heading">
+          <div><div class="eyebrow">YOUR COLLECTION</div><h2>Playlist <span id="trackCount">0</span></h2></div>
+          <button class="text-button" id="clearBtn" type="button">Clear all</button>
+        </div>
+        <div class="playlist-tools">
+          <span class="playlist-icon">♫</span>
+          <div><strong>My playlist</strong><small id="playlistSub">Your selected audio files</small></div>
+          <span class="live-dot"></span>
+        </div>
+        <ul id="playlist" class="playlist">
+          <li class="empty-state"><span>♫</span><strong>Your playlist is empty</strong><small>Use “Add music” to select MP3, WAV, or other audio files.</small></li>
+        </ul>
+        <div class="playlist-footer"><span class="footer-dot"></span> AUDIO PLAYER <span class="footer-separator">•</span> BUILT WITH JAVASCRIPT</div>
+      </aside>
+    </section>
+    <footer>Made for the love of music <span>✦</span><p>@ Anuj</p></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
